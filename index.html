@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Типография — Ресторан Горно-Алтайска</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0b08;
+    --deep: #141009;
+    --bark: #1c1508;
+    --paper: #f0e6d0;
+    --cream: #e8dcc4;
+    --amber: #c8862a;
+    --gold: #d4a535;
+    --rust: #a0451a;
+    --warm-gray: #7a6e5c;
+    --muted: #5a5040;
+    --serif-display: 'Playfair Display', Georgia, serif;
+    --serif-body: 'EB Garamond', Georgia, serif;
+    --serif-alt: 'Cormorant Garamond', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--serif-body);
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.45;
+  }
+
+  /* CUSTOM SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--ink); }
+  ::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    mix-blend-mode: normal;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(14,11,8,0.94);
+    backdrop-filter: blur(12px);
+    padding: 1rem 3rem;
+    border-bottom: 1px solid rgba(200,134,42,0.2);
+  }
+  .nav-logo {
+    font-family: var(--serif-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-family: var(--serif-alt);
+    font-size: 0.88rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    transition: opacity 0.25s, color 0.25s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--amber); }
+  .nav-book {
+    background: transparent;
+    border: 1px solid var(--amber);
+    color: var(--amber);
+    font-family: var(--serif-alt);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.55rem 1.4rem;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+    text-decoration: none;
+  }
+  .nav-book:hover { background: var(--amber); color: var(--ink); }
+
+  /* HERO */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 680px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 0 6rem 6rem;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(200,134,42,0.08) 0%, transparent 55%),
+      radial-gradient(ellipse at 75% 20%, rgba(160,69,26,0.06) 0%, transparent 45%),
+      linear-gradient(175deg, #0e0b08 0%, #1c1508 40%, #0e0b08 100%);
+    z-index: 0;
+  }
+
+  /* Animated gear/press background element */
+  .hero-press {
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 680px;
+    height: 680px;
+    opacity: 0.04;
+    z-index: 0;
+    animation: slowRotate 80s linear infinite;
+  }
+  @keyframes slowRotate { to { transform: translateY(-50%) rotate(360deg); } }
+
+  /* Ink bleed lines */
+  .hero-lines {
+    position: absolute;
+    left: 5.8rem;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent 0%, var(--amber) 30%, var(--amber) 70%, transparent 100%);
+    opacity: 0.18;
+    z-index: 1;
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-label {
+    font-family: var(--serif-alt);
+    font-size: 0.78rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--amber);
+  }
+
+  .hero-title {
+    font-family: var(--serif-display);
+    font-size: clamp(5rem, 11vw, 10rem);
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    margin-bottom: 0.3em;
+  }
+  .hero-title span {
+    display: block;
+    color: var(--amber);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.42em;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    margin-top: 0.2em;
+  }
+
+  .hero-sub {
+    font-family: var(--serif-body);
+    font-size: 1.05rem;
+    color: var(--cream);
+    opacity: 0.65;
+    max-width: 360px;
+    margin-top: 1.5rem;
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+    align-items: center;
+  }
+  .btn-primary {
+    background: var(--amber);
+    color: var(--ink);
+    font-family: var(--serif-alt);
+    font-size: 0.82rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.9rem 2.2rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 600;
+    transition: background 0.25s, transform 0.25s;
+  }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+  .btn-ghost {
+    color: var(--cream);
+    font-family: var(--serif-alt);
+    font-size: 0.82rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    opacity: 0.6;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: opacity 0.25s;
+  }
+  .btn-ghost:hover { opacity: 1; }
+  .btn-ghost::after { content: '→'; }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 3rem;
+    right: 4rem;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: var(--serif-alt);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    opacity: 0.4;
+  }
+
+  /* REVEAL ANIMATIONS */
+  .reveal, .reveal-left, .reveal-right {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal-left { transform: translateX(-35px); }
+  .reveal-right { transform: translateX(35px); }
+  .reveal.visible, .reveal-left.visible, .reveal-right.visible {
+    opacity: 1;
+    transform: translate(0);
+  }
+  .delay-1 { transition-delay: 0.15s; }
+  .delay-2 { transition-delay: 0.3s; }
+  .delay-3 { transition-delay: 0.45s; }
+  .delay-4 { transition-delay: 0.6s; }
+
+  /* ABOUT SECTION */
+  #about {
+    padding: 8rem 0;
+    background: linear-gradient(to bottom, var(--ink) 0%, var(--bark) 50%, var(--ink) 100%);
+    position: relative;
+  }
+  .about-grid {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 0 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .section-label {
+    font-family: var(--serif-alt);
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--amber);
+  }
+
+  .section-title {
+    font-family: var(--serif-display);
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--paper);
+    margin-bottom: 1.8rem;
+  }
+  .section-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--amber);
+  }
+
+  .about-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(to right, var(--amber), transparent);
+    margin: 1.5rem 0 2rem 0;
+  }
+
+  .about-text {
+    font-family: var(--serif-body);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--cream);
+    opacity: 0.75;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  /* ATMOSPHERE SECTION */
+  #atmosphere {
+    padding: 8rem 0;
+    background: var(--deep);
+    position: relative;
+  }
+  .atmosphere-container {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+  .atmosphere-intro {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 5rem auto;
+  }
+
+  .atmosphere-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .atmosphere-card {
+    position: relative;
+    height: 340px;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .atmosphere-card:hover { transform: translateY(-8px); }
+
+  .atmosphere-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .atmosphere-card:hover img { transform: scale(1.08); }
+
+  .atmosphere-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(14,11,8,0.85) 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+  }
+
+  .atmosphere-card-title {
+    font-family: var(--serif-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--paper);
+    letter-spacing: 0.05em;
+  }
+
+  /* MENU SECTION */
+  #menu {
+    padding: 8rem 0;
+    background: var(--ink);
+  }
+  .menu-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+  .menu-intro {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 4rem auto;
+  }
+
+  .cat-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+  .cat-btn {
+    background: transparent;
+    border: 1px solid var(--warm-gray);
+    color: var(--cream);
+    font-family: var(--serif-alt);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.7rem 1.6rem;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: all 0.25s;
+  }
+  .cat-btn.active, .cat-btn:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+    opacity: 1;
+  }
+
+  /* POPULAR DISHES SECTION */
+  #popular-dishes {
+    padding: 4rem 0 6rem 0;
+    background: var(--bark);
+  }
+  
+  .popular-dishes-container {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+
+  .popular-dishes-intro {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 4rem auto;
+  }
+
+  .popular-dishes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+
+  .popular-dish-card {
+    background: rgba(28,21,8,0.5);
+    border: 1px solid rgba(200,134,42,0.15);
+    border-radius: 8px;
+    padding: 2rem;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .popular-dish-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(200,134,42,0.4);
+    box-shadow: 0 8px 24px rgba(200,134,42,0.1);
+  }
+
+  .popular-dish-badge {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: var(--amber);
+    color: var(--ink);
+    font-family: var(--serif-alt);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    font-weight: 600;
+  }
+
+  .popular-dish-name {
+    font-family: var(--serif-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--paper);
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+
+  .popular-dish-desc {
+    font-family: var(--serif-body);
+    font-size: 0.95rem;
+    color: var(--cream);
+    opacity: 0.7;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+  }
+
+  .popular-dish-price {
+    font-family: var(--serif-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--amber);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+  }
+  .menu-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(200,134,42,0.15);
+  }
+  .menu-item-name {
+    font-family: var(--serif-display);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--paper);
+    margin-bottom: 0.4rem;
+  }
+  .menu-item-desc {
+    font-family: var(--serif-body);
+    font-size: 0.88rem;
+    color: var(--cream);
+    opacity: 0.5;
+    line-height: 1.5;
+  }
+  .menu-item-price {
+    font-family: var(--serif-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--amber);
+    white-space: nowrap;
+  }
+
+  .menu-cta {
+    text-align: center;
+    margin-top: 4rem;
+  }
+
+  /* ADVANTAGES */
+  #advantages {
+    padding: 8rem 0;
+    background: var(--deep);
+  }
+  .advantages-container {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+  .advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    margin-top: 4rem;
+  }
+
+  .adv-card {
+    position: relative;
+    padding: 2.5rem 2rem 2rem 5.5rem;
+    background: rgba(28,21,8,0.4);
+    border-left: 2px solid var(--amber);
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .adv-card:hover {
+    background: rgba(28,21,8,0.7);
+    border-color: var(--gold);
+  }
+
+  .adv-card[data-num]::before {
+    content: attr(data-num);
+    position: absolute;
+    left: 1.8rem;
+    top: 2.2rem;
+    font-family: var(--serif-display);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--amber);
+    opacity: 0.3;
+  }
+
+  .adv-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--amber);
+    margin-bottom: 1.5rem;
+  }
+
+  .adv-title {
+    font-family: var(--serif-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--paper);
+    margin-bottom: 0.8rem;
+  }
+
+  .adv-text {
+    font-family: var(--serif-body);
+    font-size: 0.98rem;
+    color: var(--cream);
+    opacity: 0.7;
+    line-height: 1.7;
+  }
+
+  /* EVENTS */
+  #events {
+    padding: 8rem 0;
+    background: var(--ink);
+  }
+  .events-grid {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 0 4rem;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .event-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.8rem 0;
+    border-bottom: 1px solid rgba(200,134,42,0.12);
+    transition: border-color 0.3s;
+  }
+  .event-item:hover { border-color: rgba(200,134,42,0.3); }
+
+  .event-day {
+    font-family: var(--serif-display);
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--amber);
+    text-align: center;
+    line-height: 1;
+  }
+  .event-day span {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+    opacity: 0.7;
+  }
+
+  .event-info h4 {
+    font-family: var(--serif-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--paper);
+    margin-bottom: 0.4rem;
+  }
+  .event-info p {
+    font-family: var(--serif-body);
+    font-size: 0.92rem;
+    color: var(--cream);
+    opacity: 0.6;
+    line-height: 1.5;
+  }
+
+  .event-time {
+    font-family: var(--serif-alt);
+    font-size: 1rem;
+    color: var(--amber);
+    letter-spacing: 0.08em;
+  }
+
+  .events-feature {
+    background: rgba(28,21,8,0.5);
+    padding: 3rem;
+    border-radius: 4px;
+    position: sticky;
+    top: 6rem;
+  }
+
+  /* RESERVATION */
+  #reserve {
+    padding: 8rem 0;
+    background: var(--deep);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reserve-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--serif-display);
+    font-size: clamp(8rem, 18vw, 18rem);
+    font-weight: 900;
+    color: var(--amber);
+    opacity: 0.02;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .reserve-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .reserve-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .form-group.full { grid-column: 1 / -1; }
+
+  .form-group label {
+    font-family: var(--serif-alt);
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(28,21,8,0.5);
+    border: 1px solid rgba(200,134,42,0.2);
+    color: var(--paper);
+    font-family: var(--serif-body);
+    font-size: 0.95rem;
+    padding: 0.85rem 1.2rem;
+    transition: border-color 0.3s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--amber);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .form-submit {
+    grid-column: 1 / -1;
+    margin-top: 1rem;
+  }
+
+  .reserve-info {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(200,134,42,0.15);
+  }
+  .reserve-info-item {
+    font-family: var(--serif-alt);
+    font-size: 0.85rem;
+    color: var(--cream);
+    opacity: 0.6;
+  }
+
+  /* CONTACTS / FOOTER */
+  footer {
+    padding: 6rem 0 3rem 0;
+    background: var(--ink);
+    border-top: 1px solid rgba(200,134,42,0.15);
+  }
+
+  .contacts-grid {
+    max-width: 1340px;
+    margin: 0 auto 4rem auto;
+    padding: 0 4rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .contacts-brand .nav-logo {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+
+  .contacts-tagline {
+    font-family: var(--serif-body);
+    font-size: 0.92rem;
+    color: var(--cream);
+    opacity: 0.5;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 1rem;
+  }
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(200,134,42,0.3);
+    color: var(--amber);
+    text-decoration: none;
+    font-family: var(--serif-alt);
+    font-size: 0.8rem;
+    transition: background 0.3s, color 0.3s;
+  }
+  .social-link:hover {
+    background: var(--amber);
+    color: var(--ink);
+  }
+
+  .contacts-col h4 {
+    font-family: var(--serif-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--amber);
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .contacts-col p,
+  .contacts-col a {
+    font-family: var(--serif-body);
+    font-size: 0.95rem;
+    color: var(--cream);
+    opacity: 0.6;
+    line-height: 1.8;
+    text-decoration: none;
+    display: block;
+  }
+  .contacts-col a:hover { opacity: 1; color: var(--amber); }
+
+  .footer-bottom {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 2rem 4rem 0 4rem;
+    border-top: 1px solid rgba(200,134,42,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p {
+    font-family: var(--serif-alt);
+    font-size: 0.8rem;
+    color: var(--cream);
+    opacity: 0.4;
+  }
+
+  @media (max-width: 1024px) {
+    .about-grid,
+    .events-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .atmosphere-grid { grid-template-columns: repeat(2, 1fr); }
+    .advantages-grid { grid-template-columns: 1fr; }
+    .contacts-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  }
+
+  @media (max-width: 768px) {
+    #hero { padding: 0 2rem 4rem 2rem; }
+    .hero-lines { display: none; }
+    nav { padding: 1rem 2rem; }
+    nav.scrolled { padding: 0.8rem 2rem; }
+    .nav-links { display: none; }
+    .atmosphere-grid { grid-template-columns: 1fr; }
+    .reserve-form { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    .popular-dishes-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="#" class="nav-logo">Типография</a>
+  <ul class="nav-links">
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#menu">Меню</a></li>
+    <li><a href="#events">События</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
+  <a href="#reserve" class="nav-book">Забронировать</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <svg class="hero-press" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="0.5"/>
+    <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width="0.5"/>
+    <circle cx="100" cy="100" r="40" fill="none" stroke="currentColor" stroke-width="0.5"/>
+    <line x1="100" y1="20" x2="100" y2="180" stroke="currentColor" stroke-width="0.5"/>
+    <line x1="20" y1="100" x2="180" y2="100" stroke="currentColor" stroke-width="0.5"/>
+    <line x1="35" y1="35" x2="165" y2="165" stroke="currentColor" stroke-width="0.5"/>
+    <line x1="165" y1="35" x2="35" y2="165" stroke="currentColor" stroke-width="0.5"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-label">Горно-Алтайск, с 1920 года</div>
+    <h1 class="hero-title">
+      Типография
+      <span>Ресторан алтайской кухни</span>
+    </h1>
+    <p class="hero-sub">
+      В здании старой типографии. Аутентичные блюда, живая музыка и атмосфера горного города.
+    </p>
+    <div class="hero-cta">
+      <a href="#reserve" class="btn-primary">Забронировать стол</a>
+      <a href="#menu" class="btn-ghost">Меню</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">Листайте вниз</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-label reveal">Наша история</div>
+      <h2 class="section-title reveal delay-1">
+        Типография <em>с душой</em>
+      </h2>
+      <div class="about-divider reveal delay-2"></div>
+      <p class="about-text reveal delay-2">
+        Ресторан «Типография» расположен в историческом здании, где более века назад располагался переплетный цех первой типографии Горно-Алтайска. Мы сохранили дух старины: кирпичные стены, редкие книги, печатные машины и светильники на ретро-проводах.
+      </p>
+      <p class="about-text reveal delay-3">
+        Наша кухня — это традиции народов Горного Алтая. Баранина, пельмени, кулахи, тройная уха с брусникой, алтайский курут — каждое блюдо рассказывает свою историю.
+      </p>
+      <p class="about-text reveal delay-3">
+        По пятницам в «Типографии» звучит живая музыка. Камин, домашний уют и вкус настоящей сибирской кухни — всё это ждёт вас.
+      </p>
+    </div>
+    <div class="reveal-right">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Интерьер ресторана" class="about-img">
+    </div>
+  </div>
+</section>
+
+<!-- ATMOSPHERE -->
+<section id="atmosphere">
+  <div class="atmosphere-container">
+    <div class="atmosphere-intro">
+      <div class="section-label reveal">Атмосфера</div>
+      <h2 class="section-title reveal delay-1">
+        Ощутите <em>дух места</em>
+      </h2>
+    </div>
+
+    <div class="atmosphere-grid">
+      <div class="atmosphere-card reveal delay-1">
+        <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600&q=80" alt="Кирпичные стены">
+        <div class="atmosphere-card-overlay">
+          <h3 class="atmosphere-card-title">Кирпичные стены</h3>
+        </div>
+      </div>
+      <div class="atmosphere-card reveal delay-2">
+        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&q=80" alt="Ретро освещение">
+        <div class="atmosphere-card-overlay">
+          <h3 class="atmosphere-card-title">Ретро освещение</h3>
+        </div>
+      </div>
+      <div class="atmosphere-card reveal delay-3">
+        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&q=80" alt="Библиотека печати">
+        <div class="atmosphere-card-overlay">
+          <h3 class="atmosphere-card-title">Библиотека печати</h3>
+        </div>
+      </div>
+      <div class="atmosphere-card reveal delay-4">
+        <img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=600&q=80" alt="Уют и тепло">
+        <div class="atmosphere-card-overlay">
+          <h3 class="atmosphere-card-title">Уют и тепло</h3>
+        </div>
+      </div>
+      <div class="atmosphere-card reveal delay-1">
+        <img src="https://images.unsplash.com/photo-1511735111819-9a3f7709049c?w=600&q=80" alt="Живая музыка">
+        <div class="atmosphere-card-overlay">
+          <h3 class="atmosphere-card-title">Живая музыка</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-container">
+    <div class="menu-intro">
+      <div class="section-label reveal">Меню</div>
+      <h2 class="section-title reveal delay-1">
+        Традиции <em>Алтая</em>
+      </h2>
+      <p class="about-text reveal delay-2" style="text-align: center;">
+        Алтайская, сибирская и русская кухня. Свежие продукты, проверенные рецепты, домашний вкус.
+      </p>
+    </div>
+
+    <div class="cat-buttons reveal delay-2">
+      <button class="cat-btn active">Салаты</button>
+      <button class="cat-btn">Горячее</button>
+      <button class="cat-btn">Алтайская кухня</button>
+      <button class="cat-btn">Напитки</button>
+    </div>
+
+    <div class="menu-grid reveal delay-3">
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Альпийский салат</div>
+          <div class="menu-item-desc">Микс зелени, пармезан, кедровые орешки</div>
+        </div>
+        <div class="menu-item-price">450 ₽</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Зимний салат с бужениной</div>
+          <div class="menu-item-desc">Свежие овощи, домашняя буженина</div>
+        </div>
+        <div class="menu-item-price">520 ₽</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Грибной крем-суп</div>
+          <div class="menu-item-desc">Белые грибы, сливки, хрустящий хлеб</div>
+        </div>
+        <div class="menu-item-price">420 ₽</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Тройная уха с брусникой</div>
+          <div class="menu-item-desc">Три вида рыбы, лесные ягоды</div>
+        </div>
+        <div class="menu-item-price">580 ₽</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Запечённая баранина</div>
+          <div class="menu-item-desc">Маринованная в травах, овощи гриль</div>
+        </div>
+        <div class="menu-item-price">890 ₽</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Кайнаткан Тил</div>
+          <div class="menu-item-desc">Говяжий язык в сливках, томаты, оливки</div>
+        </div>
+        <div class="menu-item-price">750 ₽</div>
+      </div>
+    </div>
+
+    <div class="menu-cta reveal delay-4">
+      <a href="menu.html" class="btn-primary">Смотреть полное меню</a>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR DISHES -->
+<section id="popular-dishes">
+  <div class="popular-dishes-container">
+    <div class="popular-dishes-intro">
+      <div class="section-label reveal">Хиты меню</div>
+      <h2 class="section-title reveal delay-1">
+        Самые <em>популярные</em> блюда
+      </h2>
+      <p class="about-text reveal delay-2" style="text-align: center;">
+        Эти блюда гости заказывают чаще всего. Попробуйте и вы!
+      </p>
+    </div>
+
+    <div class="popular-dishes-grid">
+      <div class="popular-dish-card reveal delay-1">
+        <div class="popular-dish-badge">№1 Хит</div>
+        <h3 class="popular-dish-name">Алтайские пельмени</h3>
+        <p class="popular-dish-desc">Домашние пельмени с мраморной говядиной и бараниной. Подаются с алтайским куртом и саріу.</p>
+        <div class="popular-dish-price">680 ₽</div>
+      </div>
+
+      <div class="popular-dish-card reveal delay-2">
+        <div class="popular-dish-badge">№2 Хит</div>
+        <h3 class="popular-dish-name">Запечённая баранина</h3>
+        <p class="popular-dish-desc">Баранина, маринованная в горных травах, с овощами на гриле и картофельным пюре.</p>
+        <div class="popular-dish-price">890 ₽</div>
+      </div>
+
+      <div class="popular-dish-card reveal delay-3">
+        <div class="popular-dish-badge">№3 Хит</div>
+        <h3 class="popular-dish-name">Тройная уха с брусникой</h3>
+        <p class="popular-dish-desc">Три вида алтайской рыбы с лесными ягодами и пряными травами. Настоящий вкус Сибири.</p>
+        <div class="popular-dish-price">580 ₽</div>
+      </div>
+
+      <div class="popular-dish-card reveal delay-4">
+        <div class="popular-dish-badge">Топ</div>
+        <h3 class="popular-dish-name">Кулахи с мясом</h3>
+        <p class="popular-dish-desc">Традиционные алтайские пирожки с говядиной и луком. Подаются с домашней сметаной.</p>
+        <div class="popular-dish-price">520 ₽</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section id="advantages">
+  <div class="advantages-container">
+    <div style="text-align: center; max-width: 680px; margin: 0 auto 3rem;">
+      <div class="section-label reveal" style="justify-content: center;">Почему мы</div>
+      <h2 class="section-title reveal delay-1">
+        Наши <em>преимущества</em>
+      </h2>
+    </div>
+
+    <div class="advantages-grid">
+      <div class="adv-card reveal delay-1" data-num="01">
+        <svg class="adv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+        <div class="adv-title">Историческое здание</div>
+        <p class="adv-text">Здание первой типографии города с 1920-х годов. Интерьер бережно сохранён — кирпич, дерево, винтажные элементы.</p>
+      </div>
+      <div class="adv-card reveal delay-2" data-num="02">
+        <svg class="adv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M12 14c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6z"/>
+        </svg>
+        <div class="adv-title">Живая музыка</div>
+        <p class="adv-text">Каждую пятницу — концерты и вечеринки. Джаз, авторские песни, танцевальные ритмы в уютной атмосфере.</p>
+      </div>
+      <div class="adv-card reveal delay-3" data-num="03">
+        <svg class="adv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+          <circle cx="18" cy="6" r="2" fill="currentColor"/>
+          <circle cx="6" cy="12" r="2" fill="currentColor"/>
+          <circle cx="12" cy="18" r="2" fill="currentColor"/>
+        </svg>
+        <div class="adv-title">Алтайская кухня</div>
+        <p class="adv-text">Единственный ресторан в городе, где традиционная алтайская кухня — не дополнение, а главное событие.</p>
+      </div>
+      <div class="adv-card reveal delay-3" data-num="04">
+        <svg class="adv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="4" width="18" height="16" rx="2"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+          <rect x="8" y="14" width="3" height="3"/>
+        </svg>
+        <div class="adv-title">Банкеты до 210 мест</div>
+        <p class="adv-text">Просторные залы для свадеб, корпоративов и частных мероприятий. Выездное обслуживание.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="events-grid">
+    <div class="events-list">
+      <div class="section-label reveal">Предстоящие события</div>
+      <h2 class="section-title reveal delay-1">Этой<br><em>недели</em></h2>
+      <div style="height:2rem;"></div>
+
+      <div id="events-container">
+        <!-- Events will be auto-generated here -->
+      </div>
+    </div>
+
+    <div class="events-feature reveal-right">
+      <div class="section-label">Летняя веранда</div>
+      <h3 class="section-title" style="font-size:2rem;">С видом на<br><em>горный город</em></h3>
+      <div class="about-divider"></div>
+      <p class="about-text">
+        В тёплое время года открываем летнюю веранду. Свежий воздух, горное небо и любимые блюда — лучший обед в Горно-Алтайске.
+      </p>
+      <p class="about-text" style="font-size:0.85rem;margin-top:1rem;">
+        Веранда работает с мая по октябрь. Резервирование — по телефону или онлайн.
+      </p>
+      <a href="#reserve" class="btn-primary" style="display:inline-block;margin-top:1.8rem;">Забронировать место</a>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reserve">
+  <div class="reserve-bg-text">Типография</div>
+  <div class="reserve-content">
+    <div class="section-label reveal">Бронирование</div>
+    <h2 class="section-title reveal delay-1">
+      Забронируйте<br><em>ваш стол</em>
+    </h2>
+    <p class="about-text reveal delay-2" style="font-size:0.95rem;">Зарезервируйте место заранее — особенно в пятницу и выходные дни. Принимаем звонки и онлайн-заявки.</p>
+
+    <form class="reserve-form reveal delay-2" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label>Ваше имя</label>
+        <input type="text" placeholder="Иван Иванов" required>
+      </div>
+      <div class="form-group">
+        <label>Телефон</label>
+        <input type="tel" placeholder="+7 (___) ___-__-__" required>
+      </div>
+      <div class="form-group">
+        <label>Дата</label>
+        <input type="date" required>
+      </div>
+      <div class="form-group">
+        <label>Время</label>
+        <select>
+          <option>12:00</option>
+          <option>13:00</option>
+          <option>14:00</option>
+          <option>17:00</option>
+          <option>18:00</option>
+          <option>19:00</option>
+          <option selected>20:00</option>
+          <option>21:00</option>
+          <option>22:00</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Количество гостей</label>
+        <select>
+          <option>1 гость</option>
+          <option>2 гостя</option>
+          <option selected>3–4 гостя</option>
+          <option>5–6 гостей</option>
+          <option>7–10 гостей</option>
+          <option>Банкет (10+)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Повод (необязательно)</label>
+        <select>
+          <option value="">— выберите —</option>
+          <option>День рождения</option>
+          <option>Свидание</option>
+          <option>Деловой обед</option>
+          <option>Юбилей</option>
+          <option>Свадьба</option>
+          <option>Корпоратив</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Пожелания</label>
+        <textarea placeholder="Украшение стола, аллергии, особые пожелания…"></textarea>
+      </div>
+      <div class="form-group form-submit">
+        <button type="submit" class="btn-primary">Отправить заявку</button>
+      </div>
+    </form>
+
+    <div class="reserve-info reveal delay-3">
+      <span class="reserve-info-item">Ежедневно 12:00 – 01:00</span>
+      <span class="reserve-info-item">+7 (38822) 2-88-84</span>
+      <span class="reserve-info-item">До 210 мест</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS / FOOTER -->
+<footer id="contacts">
+  <div class="contacts-grid">
+    <div class="contacts-brand">
+      <span class="nav-logo">Типография</span>
+      <p class="contacts-tagline">Ресторан алтайской и сибирской кухни в историческом здании первой типографии Горно-Алтайска</p>
+      <div class="social-links">
+        <a href="#" class="social-link">VK</a>
+        <a href="#" class="social-link">IG</a>
+        <a href="#" class="social-link">TG</a>
+      </div>
+    </div>
+
+    <div class="contacts-col">
+      <h4>Адрес</h4>
+      <p>Коммунистический проспект, 35</p>
+      <p>Горно-Алтайск</p>
+      <p>Республика Алтай</p>
+    </div>
+
+    <div class="contacts-col">
+      <h4>Время работы</h4>
+      <p>Ежедневно</p>
+      <p>12:00 — 01:00</p>
+      <p style="margin-top:0.5rem;font-size:0.8rem;opacity:0.4;">Кухня до 00:00</p>
+    </div>
+
+    <div class="contacts-col">
+      <h4>Контакты</h4>
+      <a href="tel:+73882228884">+7 (38822) 2-88-84</a>
+      <a href="mailto:info@tipografiya-ga.ru">info@tipografiya-ga.ru</a>
+      <p style="margin-top:0.6rem;font-size:0.78rem;opacity:0.4;">Средний чек ~1500 ₽</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Типография, ресторан · Горно-Алтайск</p>
+    <p>Первая типография города с 1920-х годов</p>
+  </div>
+</footer>
+
+<script>
+  // NAV SCROLL
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // REVEAL ON SCROLL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+    observer.observe(el);
+  });
+
+  // MENU CATEGORY BUTTONS
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // FORM SUBMIT
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-primary');
+    btn.textContent = '✓ Заявка отправлена!';
+    btn.style.background = '#3a7d3a';
+    btn.style.letterSpacing = '0.1em';
+    setTimeout(() => {
+      btn.textContent = 'Отправить заявку';
+      btn.style.background = '';
+      btn.style.letterSpacing = '';
+      e.target.reset();
+    }, 3500);
+  }
+
+  // PARALLAX on hero
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const press = document.querySelector('.hero-press');
+    if (press && scrolled < window.innerHeight) {
+      press.style.transform = `translateY(calc(-50% + ${scrolled * 0.15}px))`;
+    }
+  });
+
+  // SMOOTH SCROLL for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // AUTO-UPDATING EVENTS
+  function getUpcomingEvents() {
+    const today = new Date();
+    const events = [];
+    
+    // Recurring events template
+    const eventTemplates = [
+      { dayOffset: 2, title: 'День влюблённых', desc: 'Романтический ужин при свечах, живая музыка, особое меню', time: '19:00', frequency: 'yearly' },
+      { dayOfWeek: 5, title: 'Живой джаз', desc: 'Инструментальное трио — джаз и авторские аранжировки', time: '20:00', frequency: 'weekly' },
+      { dayOfWeek: 5, title: 'Пятничная вечеринка', desc: 'Живой вокал, танцы и авторские коктейли', time: '21:00', frequency: 'weekly' },
+      { dayOffset: 11, title: 'День защитника', desc: 'Праздничный банкет, специальное мужское меню и выступление', time: '18:00', frequency: 'yearly' },
+      { dayOfWeek: 6, title: 'Субботний вечер', desc: 'Развлекательная программа и танцы до утра', time: '20:00', frequency: 'weekly' }
+    ];
+
+    // Generate next 4 events
+    const daysToCheck = 30;
+    for (let i = 0; i < daysToCheck && events.length < 4; i++) {
+      const checkDate = new Date(today);
+      checkDate.setDate(today.getDate() + i);
+      
+      eventTemplates.forEach(template => {
+        if (template.dayOfWeek !== undefined) {
+          if (checkDate.getDay() === template.dayOfWeek) {
+            events.push({
+              date: new Date(checkDate),
+              ...template
+            });
+          }
+        } else if (template.dayOffset !== undefined) {
+          const targetDate = new Date(today);
+          targetDate.setDate(today.getDate() + template.dayOffset);
+          if (checkDate.toDateString() === targetDate.toDateString()) {
+            events.push({
+              date: new Date(checkDate),
+              ...template
+            });
+          }
+        }
+      });
+    }
+
+    return events.slice(0, 4).sort((a, b) => a.date - b.date);
+  }
+
+  function renderEvents() {
+    const container = document.getElementById('events-container');
+    const events = getUpcomingEvents();
+    
+    const monthNames = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
+    
+    container.innerHTML = events.map((event, index) => {
+      const day = event.date.getDate();
+      const month = monthNames[event.date.getMonth()];
+      const delay = index + 1;
+      
+      return `
+        <div class="event-item reveal delay-${delay}">
+          <div class="event-day">${day}<span>${month}</span></div>
+          <div class="event-info">
+            <h4>${event.title}</h4>
+            <p>${event.desc}</p>
+          </div>
+          <div class="event-time">${event.time}</div>
+        </div>
+      `;
+    }).join('');
+
+    // Re-observe new elements for reveal animation
+    document.querySelectorAll('#events-container .reveal').forEach(el => {
+      observer.observe(el);
+    });
+  }
+
+  // Initial render and update daily
+  renderEvents();
+  setInterval(renderEvents, 24 * 60 * 60 * 1000);
+</script>
+
+</body>
+</html>
